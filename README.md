@@ -15,6 +15,16 @@
 | `run.sh` | DB 생성부터 결과 저장까지 한 번에 실행하는 스크립트 |
 | `library.db` | 위 SQL을 모두 실행한 뒤의 DB 파일 (DBeaver 등으로 열 수 있음) |
 
+## 개발 환경
+
+| 항목 | 사용한 것 |
+|---|---|
+| DB | SQLite 3.43.2 (로컬 파일 `library.db`) |
+| SQL 실행 도구 | `sqlite3` CLI |
+| OS | macOS |
+
+`run.sh`는 `bash`, `awk`, `perl`도 사용합니다. 모두 macOS에 기본으로 설치되어 있습니다.
+
 ## 실행 방법
 
 ```bash
@@ -28,6 +38,14 @@ sqlite3 library.db < 01_schema.sql
 sqlite3 library.db < 02_seed.sql
 sqlite3 -box library.db < 03_queries.sql
 ```
+
+보너스 과제(`04_bonus.sql`)는 `03_queries.sql`까지 실행한 뒤에 실행합니다.
+
+```bash
+sqlite3 -box library.db < 04_bonus.sql
+```
+
+B2-1 ~ B2-4는 일부러 에러를 내는 문장이므로 `constraint failed` 메시지 4개가 나오면 정상입니다. 위 명령은 에러가 나도 다음 문장을 계속 실행합니다. DBeaver 같은 도구는 첫 에러에서 멈출 수 있으니 한 문장씩 실행하세요.
 
 - SQLite의 FK 검사는 기본으로 꺼져 있고 접속할 때마다 켜야 합니다. 도구로 접속했다면 `PRAGMA foreign_keys = ON;`을 먼저 실행하세요.
 - 결과가 항상 같도록 "오늘"을 `2026-12-12`로 고정했습니다.
