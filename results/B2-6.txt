@@ -1,0 +1,16 @@
+-- [B2-6] FK 검사를 끄면 없는 회원의 대여도 들어간다. foreign_key_check로 깨진 행을 찾는다. (확인 후 ROLLBACK)
+-- [SQLite 전용] PRAGMA. foreign_keys는 트랜잭션 안에서 바꿀 수 없어 BEGIN 전에 끈다.
+PRAGMA foreign_keys = OFF;
+BEGIN TRANSACTION;
+INSERT INTO rental (member_id, book_id, rented_at, due_at)
+VALUES (999, 1, '2026-12-12', '2026-12-26');
+PRAGMA foreign_key_check;
+ROLLBACK;
+PRAGMA foreign_keys = ON;
+
+-- 실행 결과
+┌────────┬───────┬────────┬──────┐
+│ table  │ rowid │ parent │ fkid │
+├────────┼───────┼────────┼──────┤
+│ rental │ 33    │ member │ 1    │
+└────────┴───────┴────────┴──────┘

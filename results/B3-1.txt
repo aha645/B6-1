@@ -1,0 +1,21 @@
+-- [B3-1] 지표 1. 월별 대여 건수 추이: 이용량이 늘고 있는가? (12월은 12일까지의 값)
+-- 날짜를 'YYYY-MM-DD' 문자열로 저장하므로 앞 7글자가 연-월이다. SUBSTR은 SQLite/MySQL/PostgreSQL에서 동작하지만,
+-- MySQL/PostgreSQL의 DATE 타입에는 DATE_FORMAT / TO_CHAR를 쓰는 편이 좋다.
+SELECT SUBSTR(rented_at, 1, 7) AS rental_month,
+       COUNT(*)                  AS rental_count,
+       COUNT(DISTINCT member_id) AS active_members
+FROM rental
+GROUP BY SUBSTR(rented_at, 1, 7)
+ORDER BY rental_month;
+
+-- 실행 결과
+┌──────────────┬──────────────┬────────────────┐
+│ rental_month │ rental_count │ active_members │
+├──────────────┼──────────────┼────────────────┤
+│ 2026-07      │ 4            │ 4              │
+│ 2026-08      │ 5            │ 5              │
+│ 2026-09      │ 5            │ 5              │
+│ 2026-10      │ 6            │ 6              │
+│ 2026-11      │ 7            │ 7              │
+│ 2026-12      │ 5            │ 5              │
+└──────────────┴──────────────┴────────────────┘

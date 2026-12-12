@@ -1,0 +1,6 @@
+-- [B2-2] 대여 기록이 있는 도서를 삭제하면 FK 에러가 난다. (고아 대여 기록 방지)
+-- 해결: 이력을 남겨야 하므로 도서를 삭제하지 않는다. 꼭 지워야 하면 자식인 rental부터 정리한다.
+DELETE FROM book WHERE id = 4;
+
+-- 실행 결과
+Runtime error near line 3: FOREIGN KEY constraint failed (19)

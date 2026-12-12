@@ -1,0 +1,7 @@
+-- [B2-4] 대여 중인 책(4번)을 또 대여하면 UNIQUE 에러가 난다. (중복 대여 방지)
+-- 해결: 기존 대여의 returned_at과 status를 먼저 반납으로 UPDATE한 뒤 대여한다.
+INSERT INTO rental (member_id, book_id, rented_at, due_at)
+VALUES (11, 4, '2026-12-12', '2026-12-26');
+
+-- 실행 결과
+Runtime error near line 3: UNIQUE constraint failed: rental.book_id (19)

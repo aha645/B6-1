@@ -1,0 +1,17 @@
+-- [Q12] 대여 기록이 한 번도 없는 회원을 찾는다. (서브쿼리 NOT EXISTS)
+SELECT m.id, m.name, m.status, m.joined_at
+FROM member AS m
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM rental AS r
+    WHERE r.member_id = m.id
+)
+ORDER BY m.id;
+
+-- 실행 결과
+┌────┬────────┬───────────┬────────────┐
+│ id │ name   │ status    │ joined_at  │
+├────┼────────┼───────────┼────────────┤
+│ 11 │ 한소율 │ ACTIVE    │ 2026-11-25 │
+│ 12 │ 오현우 │ WITHDRAWN │ 2025-06-02 │
+└────┴────────┴───────────┴────────────┘

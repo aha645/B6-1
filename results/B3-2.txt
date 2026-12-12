@@ -1,0 +1,28 @@
+-- [B3-2] 지표 2. 인기 도서 TOP 5: 추가로 구매할 책은 무엇인가? (동점은 공동 순위, 5위 동점은 모두 포함)
+SELECT popularity_rank, title, category_name, rental_count
+FROM (
+    SELECT b.id, b.title, c.name AS category_name,
+           COUNT(*) AS rental_count,
+           RANK() OVER (ORDER BY COUNT(*) DESC) AS popularity_rank
+    FROM rental AS r
+    INNER JOIN book     AS b ON b.id = r.book_id
+    INNER JOIN category AS c ON c.id = b.category_id
+    GROUP BY b.id, b.title, c.name
+) AS ranked
+WHERE popularity_rank <= 5
+ORDER BY popularity_rank, id;
+
+-- 실행 결과
+┌─────────────────┬──────────────────────────────┬───────────────┬──────────────┐
+│ popularity_rank │ title                        │ category_name │ rental_count │
+├─────────────────┼──────────────────────────────┼───────────────┼──────────────┤
+│ 1               │ 불편한 편의점                │ 소설          │ 6            │
+│ 2               │ 소년이 온다                  │ 소설          │ 4            │
+│ 3               │ 클린 코드                    │ IT/컴퓨터     │ 3            │
+│ 3               │ SQL 첫걸음                   │ IT/컴퓨터     │ 3            │
+│ 5               │ 아몬드                       │ 소설          │ 2            │
+│ 5               │ 달러구트 꿈 백화점           │ 소설          │ 2            │
+│ 5               │ 자바 ORM 표준 JPA 프로그래밍 │ IT/컴퓨터     │ 2            │
+│ 5               │ 코스모스                     │ 과학          │ 2            │
+│ 5               │ 사피엔스                     │ 역사          │ 2            │
+└─────────────────┴──────────────────────────────┴───────────────┴──────────────┘

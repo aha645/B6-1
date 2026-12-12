@@ -1,0 +1,20 @@
+-- [Q06] '김민준' 회원의 대여 이력을 책 제목, 카테고리와 함께 확인한다. (INNER JOIN, 4개 테이블)
+SELECT m.name AS member_name, b.title, c.name AS category_name, r.rented_at, r.returned_at
+FROM member AS m
+INNER JOIN rental   AS r ON r.member_id = m.id
+INNER JOIN book     AS b ON b.id = r.book_id
+INNER JOIN category AS c ON c.id = b.category_id
+WHERE m.email = 'minjun@example.com'  -- 이름은 중복될 수 있으므로 UNIQUE인 email로 찾는다.
+ORDER BY r.rented_at;
+
+-- 실행 결과
+┌─────────────┬──────────────────────────────┬───────────────┬────────────┬─────────────┐
+│ member_name │ title                        │ category_name │ rented_at  │ returned_at │
+├─────────────┼──────────────────────────────┼───────────────┼────────────┼─────────────┤
+│ 김민준      │ 클린 코드                    │ IT/컴퓨터     │ 2026-07-02 │ 2026-07-14  │
+│ 김민준      │ SQL 첫걸음                   │ IT/컴퓨터     │ 2026-08-01 │ 2026-08-10  │
+│ 김민준      │ 자바 ORM 표준 JPA 프로그래밍 │ IT/컴퓨터     │ 2026-09-04 │ 2026-09-17  │
+│ 김민준      │ 사피엔스                     │ 역사          │ 2026-10-11 │ 2026-10-24  │
+│ 김민준      │ 소년이 온다                  │ 소설          │ 2026-11-24 │ NULL        │
+│ 김민준      │ 클린 코드                    │ IT/컴퓨터     │ 2026-12-10 │ NULL        │
+└─────────────┴──────────────────────────────┴───────────────┴────────────┴─────────────┘

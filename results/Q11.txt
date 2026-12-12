@@ -1,0 +1,17 @@
+-- [Q11] 3회 이상 대여된 인기 도서를 많이 대여된 순으로 확인한다. (COUNT + GROUP BY + HAVING)
+SELECT b.id, b.title, COUNT(*) AS rental_count
+FROM rental AS r
+INNER JOIN book AS b ON b.id = r.book_id
+GROUP BY b.id, b.title
+HAVING COUNT(*) >= 3
+ORDER BY rental_count DESC, b.id;
+
+-- 실행 결과
+┌────┬───────────────┬──────────────┐
+│ id │ title         │ rental_count │
+├────┼───────────────┼──────────────┤
+│ 4  │ 불편한 편의점 │ 6            │
+│ 2  │ 소년이 온다   │ 4            │
+│ 6  │ 클린 코드     │ 3            │
+│ 8  │ SQL 첫걸음    │ 3            │
+└────┴───────────────┴──────────────┘

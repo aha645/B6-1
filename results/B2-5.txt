@@ -1,0 +1,18 @@
+-- [B2-5] 올바른 순서로 고친 예: 회원을 먼저 넣고 대여를 넣으면 성공한다. (확인 후 ROLLBACK)
+BEGIN TRANSACTION;
+INSERT INTO member (id, name, email, joined_at)
+VALUES (999, '신규회원', 'new@example.com', '2026-12-12');
+INSERT INTO rental (member_id, book_id, rented_at, due_at)
+VALUES (999, 1, '2026-12-12', '2026-12-26');
+SELECT m.id AS member_id, m.name, r.book_id, r.rented_at, r.status
+FROM rental AS r
+INNER JOIN member AS m ON m.id = r.member_id
+WHERE m.id = 999;
+ROLLBACK;
+
+-- 실행 결과
+┌───────────┬──────────┬─────────┬────────────┬────────┐
+│ member_id │ name     │ book_id │ rented_at  │ status │
+├───────────┼──────────┼─────────┼────────────┼────────┤
+│ 999       │ 신규회원 │ 1       │ 2026-12-12 │ RENTED │
+└───────────┴──────────┴─────────┴────────────┴────────┘

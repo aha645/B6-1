@@ -1,0 +1,28 @@
+-- [Q14] 탈퇴했고 대여 이력도 없는 회원을 삭제한다. (DELETE, 전/후 비교)
+-- 이력이 있는 탈퇴 회원(임건우)은 rental이 참조하므로 삭제 대상에서 제외한다.
+SELECT id, name, status AS status_before_delete
+FROM member
+WHERE status = 'WITHDRAWN'
+ORDER BY id;
+
+DELETE FROM member
+WHERE status = 'WITHDRAWN'
+  AND NOT EXISTS (SELECT 1 FROM rental AS r WHERE r.member_id = member.id);
+
+SELECT id, name, status AS status_after_delete
+FROM member
+WHERE status = 'WITHDRAWN'
+ORDER BY id;
+
+-- 실행 결과
+┌────┬────────┬──────────────────────┐
+│ id │ name   │ status_before_delete │
+├────┼────────┼──────────────────────┤
+│ 10 │ 임건우 │ WITHDRAWN            │
+│ 12 │ 오현우 │ WITHDRAWN            │
+└────┴────────┴──────────────────────┘
+┌────┬────────┬─────────────────────┐
+│ id │ name   │ status_after_delete │
+├────┼────────┼─────────────────────┤
+│ 10 │ 임건우 │ WITHDRAWN           │
+└────┴────────┴─────────────────────┘

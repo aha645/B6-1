@@ -1,0 +1,17 @@
+-- [Q15] 회원별 대여 조회용 인덱스를 만들고 실행 계획이 SCAN → SEARCH로 바뀌는지 확인한다. (CREATE INDEX)
+-- 적용 이유: rental은 계속 쌓이는 테이블이고 member_id는 조인과 WHERE에 자주 쓰이지만, FK에는 인덱스가 자동으로 생기지 않는다.
+-- [SQLite 전용] EXPLAIN QUERY PLAN (MySQL/PostgreSQL은 EXPLAIN)
+DROP INDEX IF EXISTS idx_rental_member_id;
+
+EXPLAIN QUERY PLAN
+SELECT * FROM rental WHERE member_id = 1;
+
+CREATE INDEX idx_rental_member_id ON rental (member_id);
+
+EXPLAIN QUERY PLAN
+SELECT * FROM rental WHERE member_id = 1;
+-- 실행 결과
+QUERY PLAN
+`--SCAN rental
+QUERY PLAN
+`--SEARCH rental USING INDEX idx_rental_member_id (member_id=?)

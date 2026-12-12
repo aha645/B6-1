@@ -1,0 +1,13 @@
+-- [B1-3] DISTINCT가 없으면 JOIN 결과가 몇 행으로 늘어나는지 확인한다.
+SELECT COUNT(*) AS joined_rows, COUNT(DISTINCT r.member_id) AS distinct_members
+FROM rental AS r
+INNER JOIN book     AS b ON b.id = r.book_id
+INNER JOIN category AS c ON c.id = b.category_id
+WHERE c.name = '소설';
+
+-- 실행 결과
+┌─────────────┬──────────────────┐
+│ joined_rows │ distinct_members │
+├─────────────┼──────────────────┤
+│ 14          │ 8                │
+└─────────────┴──────────────────┘

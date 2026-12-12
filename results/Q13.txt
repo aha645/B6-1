@@ -1,0 +1,42 @@
+-- [Q13] 반납 예정일이 지난 미반납 대여를 연체 상태로 바꾼다. (UPDATE, 전/후 비교)
+SELECT id, member_id, book_id, due_at, status AS status_before
+FROM rental
+WHERE returned_at IS NULL
+ORDER BY due_at;
+
+UPDATE rental
+SET status = 'OVERDUE'
+WHERE returned_at IS NULL
+  AND status = 'RENTED'
+  AND due_at < '2026-12-12';
+
+SELECT id, member_id, book_id, due_at, status AS status_after
+FROM rental
+WHERE returned_at IS NULL
+ORDER BY due_at;
+
+-- 실행 결과
+┌────┬───────────┬─────────┬────────────┬───────────────┐
+│ id │ member_id │ book_id │ due_at     │ status_before │
+├────┼───────────┼─────────┼────────────┼───────────────┤
+│ 21 │ 3         │ 8       │ 2026-11-16 │ RENTED        │
+│ 25 │ 5         │ 18      │ 2026-12-02 │ RENTED        │
+│ 27 │ 1         │ 2       │ 2026-12-08 │ RENTED        │
+│ 28 │ 4         │ 5       │ 2026-12-15 │ RENTED        │
+│ 29 │ 7         │ 4       │ 2026-12-17 │ RENTED        │
+│ 30 │ 2         │ 9       │ 2026-12-19 │ RENTED        │
+│ 31 │ 8         │ 7       │ 2026-12-22 │ RENTED        │
+│ 32 │ 1         │ 6       │ 2026-12-24 │ RENTED        │
+└────┴───────────┴─────────┴────────────┴───────────────┘
+┌────┬───────────┬─────────┬────────────┬──────────────┐
+│ id │ member_id │ book_id │ due_at     │ status_after │
+├────┼───────────┼─────────┼────────────┼──────────────┤
+│ 21 │ 3         │ 8       │ 2026-11-16 │ OVERDUE      │
+│ 25 │ 5         │ 18      │ 2026-12-02 │ OVERDUE      │
+│ 27 │ 1         │ 2       │ 2026-12-08 │ OVERDUE      │
+│ 28 │ 4         │ 5       │ 2026-12-15 │ RENTED       │
+│ 29 │ 7         │ 4       │ 2026-12-17 │ RENTED       │
+│ 30 │ 2         │ 9       │ 2026-12-19 │ RENTED       │
+│ 31 │ 8         │ 7       │ 2026-12-22 │ RENTED       │
+│ 32 │ 1         │ 6       │ 2026-12-24 │ RENTED       │
+└────┴───────────┴─────────┴────────────┴──────────────┘

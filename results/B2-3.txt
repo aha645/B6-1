@@ -1,0 +1,7 @@
+-- [B2-3] 이미 있는 이메일로 가입하면 UNIQUE 에러가 난다.
+-- 해결: 다른 이메일을 쓰거나, 기존 회원 정보를 UPDATE한다.
+INSERT INTO member (name, email, joined_at)
+VALUES ('김민준', 'minjun@example.com', '2026-12-12');
+
+-- 실행 결과
+Runtime error near line 3: UNIQUE constraint failed: member.email (19)

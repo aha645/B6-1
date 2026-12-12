@@ -1,0 +1,25 @@
+-- [Q09] 회원별 대여 횟수를 0회인 회원까지 포함해 많은 순으로 확인한다. (COUNT + GROUP BY)
+-- COUNT(*)는 대여가 없는 회원도 1로 세므로 COUNT(r.id)를 쓴다.
+SELECT m.id, m.name, COUNT(r.id) AS rental_count
+FROM member AS m
+LEFT JOIN rental AS r ON r.member_id = m.id
+GROUP BY m.id, m.name
+ORDER BY rental_count DESC, m.id;
+
+-- 실행 결과
+┌────┬────────┬──────────────┐
+│ id │ name   │ rental_count │
+├────┼────────┼──────────────┤
+│ 1  │ 김민준 │ 6            │
+│ 2  │ 이서연 │ 5            │
+│ 3  │ 박도윤 │ 3            │
+│ 4  │ 최지우 │ 3            │
+│ 5  │ 정하은 │ 3            │
+│ 7  │ 조수아 │ 3            │
+│ 8  │ 윤지호 │ 3            │
+│ 6  │ 강시우 │ 2            │
+│ 9  │ 장예은 │ 2            │
+│ 10 │ 임건우 │ 2            │
+│ 11 │ 한소율 │ 0            │
+│ 12 │ 오현우 │ 0            │
+└────┴────────┴──────────────┘

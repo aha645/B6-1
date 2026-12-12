@@ -1,0 +1,18 @@
+-- [Q04] 가장 최근에 가입한 활동 회원 5명을 확인한다. (ORDER BY + LIMIT)
+-- LIMIT은 SQLite/MySQL/PostgreSQL 문법이다. (표준 SQL은 FETCH FIRST 5 ROWS ONLY)
+SELECT id, name, email, joined_at
+FROM member
+WHERE status = 'ACTIVE'
+ORDER BY joined_at DESC
+LIMIT 5;
+
+-- 실행 결과
+┌────┬────────┬───────────────────┬────────────┐
+│ id │ name   │ email             │ joined_at  │
+├────┼────────┼───────────────────┼────────────┤
+│ 11 │ 한소율 │ soyul@example.com │ 2026-11-25 │
+│ 9  │ 장예은 │ yeeun@example.com │ 2026-04-19 │
+│ 8  │ 윤지호 │ jiho@example.com  │ 2026-02-05 │
+│ 7  │ 조수아 │ sua@example.com   │ 2025-11-30 │
+│ 6  │ 강시우 │ siwoo@example.com │ 2025-09-17 │
+└────┴────────┴───────────────────┴────────────┘

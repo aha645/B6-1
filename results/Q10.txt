@@ -1,0 +1,25 @@
+-- [Q10] 카테고리별 보유 권수, 총 도서 금액, 평균 가격을 확인한다. (COUNT, SUM, AVG + GROUP BY)
+SELECT c.name AS category_name,
+       COUNT(b.id)            AS book_count,
+       SUM(b.price)           AS total_price,
+       ROUND(AVG(b.price), 0) AS avg_price
+FROM category AS c
+INNER JOIN book AS b ON b.category_id = c.id
+GROUP BY c.id, c.name
+ORDER BY book_count DESC, c.id;
+
+-- 실행 결과
+┌───────────────┬────────────┬─────────────┬───────────┐
+│ category_name │ book_count │ total_price │ avg_price │
+├───────────────┼────────────┼─────────────┼───────────┤
+│ 소설          │ 5          │ 67800       │ 13560.0   │
+│ IT/컴퓨터     │ 3          │ 101000      │ 33667.0   │
+│ 과학          │ 2          │ 39800       │ 19900.0   │
+│ 역사          │ 2          │ 50000       │ 25000.0   │
+│ 경제/경영     │ 2          │ 32500       │ 16250.0   │
+│ 어린이        │ 2          │ 19500       │ 9750.0    │
+│ 자기계발      │ 1          │ 16000       │ 16000.0   │
+│ 인문          │ 1          │ 15000       │ 15000.0   │
+│ 에세이        │ 1          │ 13500       │ 13500.0   │
+│ 예술          │ 1          │ 16800       │ 16800.0   │
+└───────────────┴────────────┴─────────────┴───────────┘

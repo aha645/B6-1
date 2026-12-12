@@ -1,0 +1,26 @@
+-- [B1-2] 서브쿼리 방식: "존재하는가"만 확인하므로 중복이 생기지 않는다.
+SELECT m.id, m.name
+FROM member AS m
+WHERE EXISTS (
+    SELECT 1
+    FROM rental AS r
+    INNER JOIN book     AS b ON b.id = r.book_id
+    INNER JOIN category AS c ON c.id = b.category_id
+    WHERE r.member_id = m.id
+      AND c.name = '소설'
+)
+ORDER BY m.id;
+
+-- 실행 결과
+┌────┬────────┐
+│ id │ name   │
+├────┼────────┤
+│ 1  │ 김민준 │
+│ 2  │ 이서연 │
+│ 3  │ 박도윤 │
+│ 4  │ 최지우 │
+│ 5  │ 정하은 │
+│ 7  │ 조수아 │
+│ 9  │ 장예은 │
+│ 10 │ 임건우 │
+└────┴────────┘

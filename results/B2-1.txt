@@ -1,0 +1,7 @@
+-- [B2-1] 없는 회원(999)으로 대여를 넣으면 FK 에러가 난다.
+-- 해결: 회원을 먼저 등록하거나, 존재하는 member_id를 사용한다.
+INSERT INTO rental (member_id, book_id, rented_at, due_at)
+VALUES (999, 1, '2026-12-12', '2026-12-26');
+
+-- 실행 결과
+Runtime error near line 3: FOREIGN KEY constraint failed (19)

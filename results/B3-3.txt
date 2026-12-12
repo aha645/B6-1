@@ -1,0 +1,21 @@
+-- [B3-3] 지표 3. 회원별 연체율: 반납 알림이 필요한 회원은 누구인가?
+-- 연체 = 늦게 반납했거나(returned_at > due_at), 기한이 지났는데 아직 미반납(기준일 2026-12-12)
+SELECT m.name,
+       COUNT(*) AS rental_count,
+       SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-12') > r.due_at THEN 1 ELSE 0 END) AS overdue_count,
+       ROUND(100.0 * SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-12') > r.due_at THEN 1 ELSE 0 END)
+             / COUNT(*), 1) AS overdue_rate_pct
+FROM rental AS r
+INNER JOIN member AS m ON m.id = r.member_id
+GROUP BY m.id, m.name
+HAVING SUM(CASE WHEN COALESCE(r.returned_at, '2026-12-12') > r.due_at THEN 1 ELSE 0 END) > 0
+ORDER BY overdue_rate_pct DESC, m.id;
+-- 실행 결과
+┌────────┬──────────────┬───────────────┬──────────────────┐
+│ name   │ rental_count │ overdue_count │ overdue_rate_pct │
+├────────┼──────────────┼───────────────┼──────────────────┤
+│ 박도윤 │ 3            │ 3             │ 100.0            │
+│ 정하은 │ 3            │ 2             │ 66.7             │
+│ 조수아 │ 3            │ 1             │ 33.3             │
+│ 김민준 │ 6            │ 1             │ 16.7             │
+└────────┴──────────────┴───────────────┴──────────────────┘
